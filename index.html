@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Transcendence Module Picker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true"></div>
+    <header class="site-header">
+      <div class="container">
+        <div class="title-wrap">
+          <span class="badge">Transcendence</span>
+          <h1>Module Selection & Points</h1>
+          <p>Select modules to reach the required 14 points. Totals update instantly.</p>
+        </div>
+        <div class="stats">
+          <div class="stat-card">
+            <span class="stat-label">Total points</span>
+            <div class="stat-value" id="totalPoints">0</div>
+            <div class="stat-sub" id="pointsHint">0 / 14 points</div>
+            <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="14" aria-valuenow="0">
+              <span class="progress-bar" id="progressBar"></span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Selected modules</span>
+            <div class="stat-value" id="selectedCount">0</div>
+            <div class="stat-sub" id="selectedBreakdown">0 Major • 0 Minor</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="controls">
+        <div class="search">
+          <label for="searchInput">Search modules</label>
+          <input id="searchInput" type="search" placeholder="Search by name or category..." />
+        </div>
+        <div class="filter">
+          <label for="categoryFilter">Filter by category</label>
+          <select id="categoryFilter">
+            <option value="all">All categories</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="stack-panel" aria-live="polite">
+        <div class="panel-header">
+          <h2>Required stack</h2>
+          <span class="panel-sub">Languages, frameworks, libraries</span>
+        </div>
+        <div class="stack-actions">
+          <button class="stack-button" id="openStackChooser" type="button">Select the tech stack</button>
+          <button class="stack-button ghost" id="generateMarkdown" type="button">Generate markdown</button>
+          <button class="stack-button ghost" id="getConfigCode" type="button">Get Config Code</button>
+          <button class="stack-button ghost" id="openConfigInput" type="button">Input Config Code</button>
+        </div>
+        <div id="stackList" class="stack-list"></div>
+      </section>
+
+      <div class="modal" id="stackModal" aria-hidden="true">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="stackModalTitle">
+          <div class="modal-header">
+            <h2 id="stackModalTitle">Select the tech stack</h2>
+            <button class="icon-button" id="closeStackChooser" type="button" aria-label="Close">✕</button>
+          </div>
+          <form id="stackChooserForm" class="modal-body">
+            <div id="stackChooserFields" class="stack-chooser-fields"></div>
+            <div class="modal-actions">
+              <button class="secondary" id="cancelStackChooser" type="button">Cancel</button>
+              <button class="primary" type="submit">Save choices</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="modal" id="configModal" aria-hidden="true">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="configModalTitle">
+          <div class="modal-header">
+            <h2 id="configModalTitle">Input Config Code</h2>
+            <button class="icon-button" id="closeConfigInput" type="button" aria-label="Close">✕</button>
+          </div>
+          <form id="configForm" class="modal-body">
+            <div class="chooser-field">
+              <label for="configCodeInput">Config code</label>
+              <input id="configCodeInput" name="configCodeInput" type="text" placeholder="BHA-..." />
+            </div>
+            <div class="modal-actions">
+              <button class="secondary" id="cancelConfigInput" type="button">Cancel</button>
+              <button class="primary" type="submit">Apply</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <section class="functionality-panel" aria-live="polite">
+        <div class="panel-header">
+          <h2>Required functionalities</h2>
+          <span class="panel-sub">From selected modules</span>
+        </div>
+        <div id="functionalityList" class="functionality-list"></div>
+      </section>
+
+      <section id="moduleList" class="module-list" aria-live="polite"></section>
+    </main>
+
+    <footer class="container footer">
+      <p>Requirement target: 14 points minimum. Major modules = 2 points, Minor modules = 1 point.</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
